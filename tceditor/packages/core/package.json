@@ -149,7 +149,7 @@
     "classnames": "^2.5.1",
     "fast-equals": "5.2.2",
     "flat": "^5.0.2",
-    "happy-dom": "^20.0.10",
+    "happy-dom": "^21.0.4",
     "object-hash": "^3.0.0",
     "use-debounce": "^9.0.4",
     "zustand": "^5.0.3"
