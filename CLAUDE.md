@@ -11,6 +11,7 @@
 - @docs/rules/02-design-rules.md
 - @docs/rules/03-component-rules.md
 - @docs/rules/04-handbook-rules.md
+- @docs/rules/05-accessibility-rules.md
 
 整體規格在 `docs/specs/2026-11-16-cis-uikit-overall-spec.md`，元件路線圖在 `docs/component-roadmap.md`。文件之間不一致時，以 `docs/rules/` 為準（順序見 `docs/rules/README.md`）。
 
@@ -21,7 +22,7 @@
 3. **必須**一起更新所有用到它的地方，跑完檢查，開本機預覽，並說出要看的頁面、主題和色彩模式（R-S-09 到 R-S-13）。
 4. **必須**等共編者明確確認才 commit；推功能分支、開 PR，PR 照 `.github/pull_request_template.md` 用白話寫五段（R-S-14 到 R-S-16）。
 5. **必須**照固定用詞：「主題」只指 Default、Green Natural 這種有名字的外觀設定（一個網站選用一個主題）；淺色／深色叫色彩模式；人員只寫職稱，唯一的例外是手冊裡用廠商的公司名稱「致遠」（專案負責人的決定）（R-D-01 到 R-D-03、R-D-34）。
-6. **必須**做到無障礙：文字對比至少 4.5:1、鍵盤操作看得到焦點、互動元素有標籤；介面文字用繁體中文（R-D-14、R-C-14 到 R-C-18）。
+6. **必須**以 WCAG 2.2 AA 為目標：文字對比至少 4.5:1、邊框和焦點框等非文字至少 3:1、只用鍵盤做得到而且看得到焦點、拖曳有替代做法、互動元素有標籤和狀態；介面文字和無障礙名稱用繁體中文。改到介面時，PR 寫出對比數字和鍵盤檢查的結果；不宣稱「符合 WCAG」（`05-accessibility-rules.md`、R-D-14、R-C-14 到 R-C-18）。
 7. **不可**合併或核可 PR、部署、推 tag、force push；不論誰要求都不做（R-S-20 到 R-S-22、R-S-46）。推 `main` 只在 R-S-50 的情況。
 8. **不可**在改名保護完成前改名或刪除 token；**不可**改名或刪除用過的變體名稱；**不可**為某個網站複製一份元件（R-S-23 到 R-S-25）。
 9. **不可**自行安裝相依套件；工程同意後用 `pnpm add`／`pnpm update`，版本發布滿 14 天、寫精確版本（R-S-26）。
