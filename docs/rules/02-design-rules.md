@@ -40,7 +40,7 @@ tokens 分三層，都在 `packages/tokens/src/`：
 | --- | --- | --- | --- |
 | R-D-12 | Default 主題的深色模式只覆寫語意色和陰影（`packages/tokens/src/themes/dark/`），不重新定義基礎值；深色的顏色值必須是指向基礎色的參照，不寫死色碼。 | 深色模式是「換一組指向」，不是另一套顏色；這樣元件 token 會自動跟著換。 | `pnpm --filter @tzuchi/tokens test`（`check.mjs`） |
 | R-D-13 | 淺色與深色的值在同一份 `packages/tokens/dist/tokens.css` 裡，由同一次建置產生。 | 淺色和深色不會一新一舊。 | `pnpm --filter @tzuchi/tokens test`（`check.mjs` 檢查深色區塊存在） |
-| R-D-14 | 每一個顏色的修改，淺色和深色都要看過，文字和背景的對比都至少 4.5:1。 | 讀者可能用任何一種色彩模式。今天已知 `color.text.muted`（`#828282`）在白底只有 3.84:1，等美編（設計）修正。 | Claude 用 WCAG 2 的相對亮度公式，算出這次改到的每一組文字和背景的對比，淺色和深色各算一次，把數字寫進 PR 的「檢查結果」。只算這次改到的組合；已知的 3.84:1 在修正前列為已知問題，不擋其他 PR。沒有自動的關卡（Storybook 的 `@storybook/addon-a11y` 可以幫忙看） |
+| R-D-14 | 每一個顏色的修改，淺色和深色都要看過，文字和背景的對比都至少 4.5:1。 | 讀者可能用任何一種色彩模式。今天已知 `color.text.muted`（`#828282`）在白底只有 3.84:1，等美編（設計）修正。 | Claude 用 WCAG 2 的相對亮度公式，算出這次改到的每一組文字和背景的對比，淺色和深色各算一次，把數字寫進 PR 的「檢查結果」（大字、非文字的對比和其他無障礙規則見 `05-accessibility-rules.md` 的 R-A-10、R-A-11）。只算這次改到的組合；已知的 3.84:1 在修正前列為已知問題，不擋其他 PR。沒有自動的關卡（Storybook 的 `@storybook/addon-a11y` 可以幫忙看） |
 
 ## 4. 主題
 

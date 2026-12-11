@@ -54,11 +54,11 @@
 - R-C-11　**token**：元件需要自己的 token 時，加在 `packages/tokens/src/component/<元件名>.tokens.json`，每個 token 只定義一次（R-D-08）。網站可能想改的值（顏色、圓角、間距等）都做成元件 token，第一級的差異才有地方覆寫。顏色類的元件 token 指向語意色。
 - R-C-12　**顏色**：元件的 CSS 顏色只讀 HeroUI 的主題變數（例如 `--accent`、`--surface`）或 `generate.mjs` 產生的 `--tzuchi-*` 變數，不直接讀 `--tc-color-*` 或顏色類的元件 token（否則在 `tzuchi-dark` 下會拿到淺色值；規則寫在 `heroui/styles/themes/tzuchi/components/index.css` 開頭）。和色彩模式無關的值（間距、圓角、字級、動態）可以直接讀 `--tc-*`。需要新的顏色時，在 `generate.mjs` 加對應的 `--tzuchi-*` 變數（改 `heroui/`，先問工程）。
 - R-C-13　**變體**：依用途命名、每個選項 4 到 5 個值以內（超過時照 R-D-23 停下來問）、用過不改名不刪除（R-D-21 到 R-D-23）。優化的元件保留 HeroUI 原本的屬性和變體名稱。
-- R-C-14　**狀態**：互動元素都有 hover、focus（看得到的焦點框）、disabled，以及適用的 pressed、invalid、loading 狀態；慈濟主題的焦點樣式照 `DESIGN-LANGUAGE.md`。
-- R-C-15　**鍵盤**：所有互動都能只用鍵盤完成（Tab 移動、Enter／Space 啟動、Esc 關閉彈出層、方向鍵在清單和輪播裡移動等適用的操作）。
-- R-C-16　**標籤**：所有互動元素和表單欄位都有可讀的名稱或標籤；只有圖示的按鈕要有給螢幕閱讀器的文字標籤。
-- R-C-17　**每一種組合都正常**：在每一個主題 × 每一個色彩模式下都正常，文字和背景的對比至少 4.5:1（算法見 R-D-14）。今天正式的主題只有 Default，所以是 HeroUI 慈濟主題的淺色（`tzuchi`）和深色（`tzuchi-dark`）都要看過。
-- R-C-18　**介面文字**：元件內建的文字（預設標籤、提示、按鈕文字）用繁體中文（台灣用語）。
+- R-C-14　**狀態**：互動元素都有 hover、focus（看得到的焦點框）、disabled，以及適用的 pressed、invalid、loading 狀態；慈濟主題的焦點樣式照 `DESIGN-LANGUAGE.md`。狀態不可以只用顏色表示（R-A-12、R-A-21）。
+- R-C-15　**鍵盤**：所有互動都能只用鍵盤完成（Tab 移動、Enter／Space 啟動、Esc 關閉彈出層、方向鍵在清單和輪播裡移動等適用的操作）；拖曳要另有不用拖曳的做法，點擊目標至少 24×24px（R-A-20 到 R-A-23）。
+- R-C-16　**標籤**：所有互動元素和表單欄位都有可讀的名稱或標籤；只有圖示的按鈕要有給螢幕閱讀器的文字標籤；狀態也要讀得到（R-A-30、R-A-31）。
+- R-C-17　**每一種組合都正常**：在每一個主題 × 每一個色彩模式下都正常，文字和背景的對比至少 4.5:1、非文字至少 3:1（算法見 R-D-14；R-A-10、R-A-11）。今天正式的主題只有 Default，所以是 HeroUI 慈濟主題的淺色（`tzuchi`）和深色（`tzuchi-dark`）都要看過。
+- R-C-18　**介面文字**：元件內建的文字（預設標籤、提示、按鈕文字）用繁體中文（台灣用語），給螢幕閱讀器的名稱也一樣（R-A-32）。
 - R-C-19　**不發出第三方請求**：不從外部載入字型、圖示、圖片、腳本或樣式；範例圖片放在 repo 裡。
 - R-C-20　**相依套件**：用 workspace 和 lockfile 裡已有的套件；需要新的外部套件時先問工程，版本要發布滿 14 天，寫精確版本（R-S-26）。
 - R-C-21　**不複製**：不為某個網站複製一份元件（R-D-31）。凍結的 Lit 元件（`tc-*`）只當參考，不修改、不搬進來直接用。
@@ -73,8 +73,8 @@
 | R-C-31 | 程式放在第 3 節的位置；改到 `heroui/` 的地方都有 `LOCAL CHANGE` 註解，並列入 `heroui/NOTICE.md` | 人工檢查，機器檢查尚未實作 |
 | R-C-32 | 顏色只來自主題變數；需要的元件 token 在 `packages/tokens/src/component/` 定義一次 | `pnpm --filter @tzuchi/tokens test`；`git add` 之後跑 `pnpm run heroui:theme && git diff --exit-code -- heroui/styles/themes/tzuchi/variables.css`；顏色來源：人工檢查 |
 | R-C-33 | 變體依用途命名，每個選項 4 到 5 個值以內 | 人工檢查 |
-| R-C-34 | 狀態（hover、focus、disabled 等）、鍵盤操作和標籤都做到 | 人工檢查；Storybook 的 `@storybook/addon-a11y` 可以幫忙看，但不是必須通過的關卡 |
-| R-C-35 | 在每一個主題 × 色彩模式下都正常，對比至少 4.5:1 | Claude 照 R-D-14 算出對比，寫進 PR；畫面：人工檢查，機器檢查尚未實作 |
+| R-C-34 | 狀態（hover、focus、disabled 等）、鍵盤操作和標籤都做到，`05-accessibility-rules.md` 的規則都做到 | 照 R-A-50 的檢查清單寫進 PR；Storybook 的 `@storybook/addon-a11y` 可以幫忙看，但不是必須通過的關卡 |
+| R-C-35 | 在每一個主題 × 色彩模式下都正常，文字對比至少 4.5:1、非文字對比至少 3:1（R-A-10、R-A-11） | Claude 照 R-D-14 算出對比，寫進 PR；畫面：人工檢查，機器檢查尚未實作 |
 | R-C-36 | Storybook 每個變體各有一個 story，並涵蓋適用的主要狀態（停用、錯誤、載入中等） | `pnpm run heroui:storybook:build` 能建置；涵蓋程度：人工檢查 |
 | R-C-37 | 手冊有這個元件的頁面。新版手冊進 repo 之前：在現有手冊 `apps/docs` 加這個元件的頁面，至少有「預覽」「用法」和「給工程師」（連到 Storybook），標題註明「（暫時版面）」，並在路線圖那一列的備註寫「手冊頁待新版手冊補齊」。新版手冊進 repo 之後，照 `04-handbook-rules.md` 第 4 節補齊 | 人工檢查；手冊能建置（R-S-11） |
 | R-C-38 | 介面文字用繁體中文；不發出任何第三方請求 | 人工檢查，機器檢查尚未實作 |
