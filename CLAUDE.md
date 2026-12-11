@@ -37,16 +37,17 @@
 
 GitHub repository：`https://github.com/tzuchi-digital/CIS`（公開）。`origin` 不是這個網址時，Claude 不推分支，先問工程（R-S-44）。
 
-| 目錄                                                                        | 內容                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/tokens`                                                           | **tokens 的唯一來源**。`src/**/*.tokens.json`（DTCG 格式）由 Style Dictionary（`build.mjs`）產生 `dist/tokens.css` 等檔案；`check.mjs` 檢查產物                                                                              |
-| `heroui/`                                                                   | vendored 的 HeroUI v3 原始碼和慈濟主題（`heroui/styles/themes/tzuchi`，`variables.css` 由 `generate.mjs` 從 tokens 產生）。修改規則見 `heroui/NOTICE.md`                                                                     |
-| `heroui/storybook`                                                          | 給工程師看的元件展示頁（Storybook）                                                                                                                                                                                          |
-| `apps/docs`                                                                 | 給一般讀者看的手冊（Astro Starlight）：首頁、文件、元件、範本、主題五個區域，頁首有主題選單和色彩模式按鈕。手冊的資料在 `src/data/`，手冊用的元件在 `src/components/handbook/`；做到哪裡見 `docs/rules/04-handbook-rules.md` |
-| `docs/rules`                                                                | 共編規則（上面已匯入）                                                                                                                                                                                                       |
-| `scripts/ci`                                                                | 舊的自架 GitLab CI 用的腳本                                                                                                                                                                                                  |
-| `scripts/dev`                                                               | 本機預覽的啟動腳本（只綁 127.0.0.1）                                                                                                                                                                                         |
-| `packages/components`、`packages/react`、`apps/storybook`、`apps/demo-html` | 舊的 Lit Web Components，**已凍結，不修改**；root 的 `build`、`test` 不包含它們                                                                                                                                              |
+| 目錄                                                                        | 內容                                                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/tokens`                                                           | **tokens 的唯一來源**。`src/**/*.tokens.json`（DTCG 格式）由 Style Dictionary（`build.mjs`）產生 `dist/tokens.css` 等檔案；`check.mjs` 檢查產物                                                                                                                                                                                   |
+| `heroui/`                                                                   | vendored 的 HeroUI v3 原始碼和慈濟主題（`heroui/styles/themes/tzuchi`，`variables.css` 由 `generate.mjs` 從 tokens 產生）。修改規則見 `heroui/NOTICE.md`                                                                                                                                                                          |
+| `heroui/storybook`                                                          | 給工程師看的元件展示頁（Storybook）                                                                                                                                                                                                                                                                                               |
+| `apps/docs`                                                                 | 給一般讀者看的手冊（Astro Starlight）：首頁、文件、元件、範本、主題五個區域，頁首有主題選單和色彩模式按鈕。手冊的資料在 `src/data/`，手冊用的元件在 `src/components/handbook/`；做到哪裡見 `docs/rules/04-handbook-rules.md`                                                                                                      |
+| `docs/rules`                                                                | 共編規則（上面已匯入）                                                                                                                                                                                                                                                                                                            |
+| `scripts/ci`                                                                | 舊的自架 GitLab CI 用的腳本                                                                                                                                                                                                                                                                                                       |
+| `scripts/dev`                                                               | 本機預覽的啟動腳本（只綁 127.0.0.1）                                                                                                                                                                                                                                                                                              |
+| `packages/components`、`packages/react`、`apps/storybook`、`apps/demo-html` | 舊的 Lit Web Components，**已凍結，不修改**；root 的 `build`、`test` 不包含它們                                                                                                                                                                                                                                                   |
+| `tceditor/`                                                                 | 頁面編輯器（Puck v0.23.0 的分支，MIT），連同修改歷史匯入。**不在** root 的 pnpm workspace 裡：它有自己的 `pnpm-workspace.yaml`、lockfile、`vendor/uikit` 快照（不會跟著 tokens 更新）和 Node 24 以上的要求；root 的 ESLint、Prettier 不檢查它。在 `tceditor/` 裡工作時，以 `tceditor/CLAUDE.md` 為準。和 UIKit 的整合還沒做（Q7） |
 
 常用指令（在 repository 根目錄執行）：
 
@@ -61,6 +62,19 @@ pnpm run heroui:storybook:build    # 建置 Storybook
 pnpm run docs:build                # 建置 tokens 和手冊（經過 astro.mjs，關掉遙測）；第一次先建 Lit 元件，見 R-S-11
 pnpm run test:scripts              # scripts/ 的 node:test 測試
 pnpm lint                          # eslint 和 prettier --check
+```
+
+root 的 `pnpm build`、`pnpm test` 只跑 `@tzuchi/tokens`。只跑一個測試：
+
+```sh
+node --test scripts/docs/handbook.test.mjs                              # 一個測試檔
+node --test --test-name-pattern "six sections" "scripts/**/*.test.mjs"  # 名稱符合的測試
+```
+
+tceditor 在自己的目錄裡安裝和檢查（`pnpm verify` 是它的關卡，細節見 `tceditor/CLAUDE.md`）：
+
+```sh
+cd tceditor && pnpm install --frozen-lockfile && pnpm verify
 ```
 
 Astro 的指令一律經過 `scripts/dev/astro.mjs` 或 `scripts/dev/docs.mjs`，它們會關掉 Astro 的遙測和更新檢查。
@@ -83,3 +97,13 @@ Astro 的指令一律經過 `scripts/dev/astro.mjs` 或 `scripts/dev/docs.mjs`�
 | 凍結的 Lit 元件不修改                                                                                                                      | R-S-30                                                               |
 
 `.claude/settings.json` 的 deny 規則只是防止手滑，不是安全邊界；換個寫法繞過它，一樣違反規則（R-S-32）。commit 訊息和 PR 標題不用 publish 這個字，否則整個指令會被擋下（R-S-15）。GitHub Actions 的 CI 還沒有建立，本機檢查是今天唯一的關卡。
+
+## 3. tokens 怎麼流到各處
+
+改一個 token 會經過下面這條路；要讀好幾個檔案才看得出來，所以寫在這裡：
+
+1. **建置**：`packages/tokens/build.mjs` 跑兩次 Style Dictionary。`style-dictionary.config.mjs` 產生淺色（`:root`）和 `tokens.js`、`tokens.d.ts`；`style-dictionary.dark.config.mjs` 產生深色區塊（`[data-theme="dark"]`，以及系統偏好深色時的 `:root:not([data-theme="light"])`），再接在同一份 `dist/tokens.css` 後面。
+2. **HeroUI 慈濟主題**：`heroui/styles/themes/tzuchi/generate.mjs` 讀**已建置的** `dist/tokens.css`（所以要先 build），把每個語意色往下解析成該色彩模式指向的基礎變數（例如 `var(--tc-color-blue-900)`），寫成 `tzuchi` 和 `tzuchi-dark` 兩個主題的 `variables.css`。不直接寫 `var(--tc-color-brand-primary)`，是因為 `tokens.css` 的深色掛在 `data-theme="dark"` 和系統偏好上，和 HeroUI 的主題名稱對不起來：`tzuchi-dark` 不會變深，`tzuchi` 在深色模式的電腦上反而會變深。這也是元件的 CSS 不可以直接讀 `--tc-color-*` 的原因（R-C-12）。
+3. **Storybook**：`heroui/storybook/styles/globals.css` 依序載入 `@heroui/styles`、`@tzuchi/tokens/tokens.css` 和慈濟主題；stories 只從 `heroui/react/src` 收集（`.storybook/main.ts` 的 `getStories()`）。
+4. **手冊**：元件頁畫的是凍結的 Lit `tc-*` 元件，直接吃 `tokens.css`。Default 以外的主題（今天只有示意的 Green Natural）寫在 `apps/docs/src/data/site-themes.ts`；`site-theme-vars.ts` 用它產生 `html[data-site="<id>"]` 的規則，只覆寫和 Default 不同的語意色（虛擬模組 `virtual:tc-site-theme-vars.css`）。色票頁讀 tokens 的原始 JSON，不是讀建置產物（R-H-14）。
+5. **tceditor**：讀的是 `tceditor/vendor/uikit` 裡 9 月的快照，**不會**跟著上面這條路更新。

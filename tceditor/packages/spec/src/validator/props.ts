@@ -17,8 +17,9 @@ const emptySlot = (found: unknown) => (Array.isArray(found) ? [] : found);
 
 /**
  * Returns `value` with every list field cut to one item more than its
- * maximum; `value` is not changed. zod still reports the list as too long,
- * but neither zod nor the walk goes through the items past that one, so a
+ * maximum; `value` is not changed. zod still reports the list as too long
+ * (from 4.6.6 on without checking its items), and neither zod nor the walk
+ * goes through the items past that one, so a
  * 2 MB list of a million items costs no more than a short one. checkSpecRules
  * ("object-arrays") requires a maximum on every list field.
  */

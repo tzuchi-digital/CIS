@@ -12,6 +12,7 @@ tceditor is a fork of [Puck](https://github.com/puckeditor/puck) v0.23.0 (git ta
 * remove the upstream recipes, `create-puck-app`, `field-contentful`, `plugin-emotion-cache`, the GitHub workflows and the npm release tooling
 * remove the Plausible analytics from the demo
 * upgrade the tiptap packages to 3.31.4 (GHSA-j95f-988m-3j2f, GHSA-cp6q-959q-f8rh, GHSA-c8x8-7fp4-3x9w)
+* upgrade happy-dom, used only by the `richtext-migrate` entry, from 20.9.0 to 21.0.4 (GHSA-834v-8h66-3h79, GHSA-c8p4-j97h-3vg8, GHSA-5fpq-26gf-qwcr), and zod from 4.6.5 to 4.6.7 (GHSA-mrhx-c7xc-m3w5); both are now exact versions. With the zod fix, the page validator reports a list over its maximum with the one "too many items" error and no longer also reports errors in its first items
 * stop loading the Inter font from rsms.me in the default stylesheet and in the demo; the editor uses Inter only when the host app provides it and otherwise falls back to the system font stack
 * export a single stylesheet, `@tzuchi/tceditor/tceditor.css`; the `puck.css`, `no-external.css` and `dist/index.css` exports and the `no-external` entry point are removed
 * remove the unused `deep-diff`, `@types/deep-diff`, `react-hotkeys-hook` and `@dnd-kit/helpers` dependencies, and declare `classnames`, which core imports but did not list

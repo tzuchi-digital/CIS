@@ -729,11 +729,9 @@ describe("long arrays", () => {
       ])
     );
 
+    // zod 4.6.6 and later (GHSA-mrhx-c7xc-m3w5) report a list over its
+    // maximum without checking its items
     expect(errorsOf(result)).toEqual([
-      ...[0, 1, 2, 3, 4, 5].map((index) => [
-        `content[0].props.items[${index}]`,
-        "invalid_value",
-      ]),
       ["content[0].props.items", "invalid_value"],
     ]);
     expect(items.read.size).toBe(6);
@@ -741,7 +739,7 @@ describe("long arrays", () => {
     expect(errorsOf(six)).toEqual([
       ["content[0].props.items", "invalid_value"],
     ]);
-    expect(!result.ok && result.errors[6].message).toBe(
+    expect(!result.ok && result.errors[0].message).toBe(
       !six.ok && six.errors[0].message
     );
   });
@@ -770,7 +768,9 @@ describe("long arrays", () => {
     expect(new TextEncoder().encode(json).byteLength).toBeLessThan(
       DEFAULT_LIMITS.maxBytes
     );
-    expect(errorsOf(validator.validatePageJson(json))).toHaveLength(7);
+    expect(errorsOf(validator.validatePageJson(json))).toEqual([
+      ["content[0].props.items", "invalid_value"],
+    ]);
   });
 });
 
